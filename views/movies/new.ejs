@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add a Movie</title>
+  </head>
+  <body>
+    <%- include('../partials/navbar.ejs') %>
+    <h1>Add a New Movie That You Think Goes Kinda Hard</h1>
+    <form action="/movies" method="POST">
+      <label for="title">>Movie Title:<small> (required)</label>
+      <input type="text" name="title" id="title" required />
+      <label for="KindaGoesHard"> Does It Go Kinda Hard?<small> (required)</label>
+      <input type="checkbox" name="KindaGoesHard" id="KindaGoesHard" required />
+
+      <div>
+        <label for="star">Who's the big star?<small> (not required)</small></label>
+        <input type="text" name="star" id="star" />
+      </div>
+      <div>
+        <label for="posterUrl">Poster URL <small>(not required) </small></label>
+        <input type="text" name="posterUrl" id="posterUrl">
+      </div>
+      <div><label for="imdbLink"> IMDB Link<small> (not required) </label>
+    <input type="text" name="imdbLink" id="imdbLink">
+    </div>
+      <div>
+        <label for="desciption"> Description<small> (not required)</small></label>
+        <input
+          type="text"
+          name="description"
+          id="description"
+          maxlength="500"
+        />
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Movies</title>
+
+  <style>
+    .movie-card {
+      border: 1px solid #ccc;
+      padding: 12px;
+      margin-bottom: 16px;
+      max-width: 500px;
+    }
+    .poster {
+      max-width: 150px;
+      display: block;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../partials/navbar.ejs') %>
+
+  <h1>All Movies</h1>
+
+  <% allMovies.forEach(movie => { %>
+    <div class="movie-card">
+      <h2>
+        <a href="/movies/<%= movie._id %>">
+          <%= movie.title %>
+        </a>
+      </h2>
+
+      <% if (movie.posterUrl) { %>
+        <img
+          src="<%= movie.posterUrl %>"
+          alt="Poster for <%= movie.title %>"
+          class="poster"
+        />
+      <% } %>
+
+      <p><strong>Goes Hard:</strong>
+        <%= movie.kindaGoesHard ? "Yes" : "No" %>
+      </p>
+
+      <% if (movie.star) { %>
+        <p><strong>Star:</strong> <%= movie.star %></p>
+      <% } %>
+
+      <% if (movie.description) { %>
+        <p><%= movie.description %></p>
+      <% } %>
+
+      <% if (movie.imdbLink) { %>
+        <a href="<%= movie.imdbLink %>" target="_blank">IMDB</a>
+      <% } %>
+    </div>
+  <% }) %>
+
+</body>
+</html>

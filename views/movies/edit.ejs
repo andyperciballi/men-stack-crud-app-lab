@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../partials/head.ejs', { title: "Edit " + movie.name }) %>
+  <body>
+    <%- include("../partials/navbar.ejs")%>
+    <h1>Edit: <%= movie.title %></h1>
+
+  <form action="/movies/<%= movie._id %>?_method=PUT" method="POST">
+
+    <div>
+      <label for="title">Title</label>
+      <input
+        id="title"
+        name="title"
+        type="text"
+        value="<%= movie.title %>"
+        maxlength="200"
+        required
+      />
+    </div>
+
+    <div>
+      <label for="kindaGoesHard">Kinda Goes Hard</label>
+      <input
+        id="kindaGoesHard"
+        name="kindaGoesHard"
+        type="checkbox"
+        <%= movie.kindaGoesHard ? "checked" : "" %>
+      />
+    </div>
+
+    <div>
+      <label for="star">Star</label>
+      <input
+        id="star"
+        name="star"
+        type="text"
+        value="<%= movie.star || "" %>"
+        maxlength="50"
+      />
+    </div>
+
+    <div>
+      <label for="posterUrl">Poster URL</label>
+      <input
+        id="posterUrl"
+        name="posterUrl"
+        type="text"
+        value="<%= movie.posterUrl || "" %>"
+        maxlength="100"
+      />
+    </div>
+
+    <div>
+      <label for="imdbLink">IMDB Link</label>
+      <input
+        id="imdbLink"
+        name="imdbLink"
+        type="text"
+        value="<%= movie.imdbLink || "" %>"
+        maxlength="100"
+      />
+    </div>
+
+    <div>
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        maxlength="100"
+        rows="4"
+        cols="40"
+      ><%= movie.description || "" %></textarea>
+    </div>
+
+    <button type="submit">Update Movie</button>
+  </form>
+</body>
+</html>
